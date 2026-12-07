@@ -6,6 +6,7 @@ use App\Http\Middleware\AdminMiddleware;
 use App\Http\Middleware\BaseUrlMiddleware;
 use App\Http\Middleware\EmailConfigMiddleware;
 use App\Http\Middleware\EncryptCookies;
+use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\HttpsMiddleware;
 use App\Http\Middleware\InstallerMiddleware;
 use App\Http\Middleware\LogLastUserActivity;
@@ -65,6 +66,7 @@ class Kernel extends HttpKernel
             LogLastUserActivity::class,
             HttpsMiddleware::class,
             EmailConfigMiddleware::class,
+            HandleInertiaRequests::class,
         ],
 
         'api' => [

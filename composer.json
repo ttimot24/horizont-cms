@@ -24,7 +24,8 @@
         "mews/purifier": "^3.3",
         "laravel/ui": "^4.0",
         "codedge/laravel-selfupdater": "^3.4",
-        "opcodesio/log-viewer": "^3.24"
+        "opcodesio/log-viewer": "^3.24",
+        "inertiajs/inertia-laravel": "^3.8"
     },
     "require-dev": {
         "phpunit/phpunit": "^11.0",
