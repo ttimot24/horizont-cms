@@ -156,7 +156,7 @@ Route::get('/settings/{key}', function (string $key) {
 
 Route::get('/users', function (Request $request) {
 
-    if (Gate::allows('view', 'user')) {
+    if (Gate::denies('view', 'user')) {
         return response()->json(['message' => 'Permission denied!'], 403);
     }
 
@@ -168,7 +168,7 @@ Route::get('/users', function (Request $request) {
 
 Route::get('/plugins', function (Request $request) {
 
-    if (Gate::allows('view', 'plugin')) {
+    if (Gate::denies('view', 'plugin')) {
         return response()->json(['message' => 'Permission denied!'], 403);
     }
 
