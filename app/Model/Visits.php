@@ -2,7 +2,6 @@
 
 namespace App\Model;
 
-use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 
@@ -26,15 +25,11 @@ class Visits extends Model
             $visit->save();
 
         } catch (\Exception $exception) {
-            //  if($request->input('debug')=='true'){ throw $exception; }
-            // do nothing
+            if ($request->input('debug') == 'true') {
+                throw $exception;
+            }
         }
 
         return $visit;
-    }
-
-    public function getCreatedAtAttribute(): Carbon
-    {
-        return new Carbon($this->created_at);
     }
 }
