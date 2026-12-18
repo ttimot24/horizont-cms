@@ -2,7 +2,7 @@
 
 <h1 align="center">HorizontCMS</h1>
 
-[![Laravel 11](https://img.shields.io/badge/Laravel-11-orange.svg)](http://laravel.com)
+[![Laravel 12](https://img.shields.io/badge/Laravel-12-orange.svg)](http://laravel.com)
 [![Bootstrap 5.3](https://img.shields.io/badge/Bootstrap-5.3-563d7c.svg)](http://getbootstrap.com)
 [![VueJs 2.6](https://img.shields.io/badge/VueJs-2.6-green.svg)](http://vuejs.org)
 [![Codacy Badge](https://api.codacy.com/project/badge/Grade/d645b6be9b6a42a8b6189cc32ea8f546)](https://www.codacy.com/app/ttimot24/HorizontCMS?utm_source=github.com&utm_medium=referral&utm_content=ttimot24/HorizontCMS&utm_campaign=Badge_Grade)

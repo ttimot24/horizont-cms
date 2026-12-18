@@ -6,6 +6,7 @@ Only the latest versions supported for security updates.
 
 | Version         | Supported          |
 | --------------- | ------------------ |
+| 1.4.6           | :white_check_mark: |
 | 1.4.5           | :white_check_mark: |
 | 1.4.0           | :x:                |
 | 1.3.0           | :x:                |
