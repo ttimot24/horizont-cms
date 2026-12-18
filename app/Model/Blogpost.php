@@ -7,7 +7,9 @@ use App\Model\Trait\HasAuthor;
 use App\Model\Trait\HasImage;
 use App\Model\Trait\IsActive;
 use App\Model\Trait\PaginateSortAndFilter;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 class Blogpost extends Model
 {
@@ -40,7 +42,7 @@ class Blogpost extends Model
     protected $defaultImage = 'resources/images/icons/newspaper.png';
 
     // TODO Use https://github.com/spatie/laravel-sluggable
-    public static function findBySlug($slug): ?Blogpost
+    public static function findBySlug(?string $slug): ?Blogpost
     {
 
         $blogpost = self::where('slug', $slug)->first();
@@ -60,25 +62,25 @@ class Blogpost extends Model
         return null;
     }
 
-    public function getCategoryIdsAttribute()
+    public function getCategoryIdsAttribute(): Collection
     {
         return $this->categories()->pluck('blogpost_categories.id');
     }
 
     // TODO Use local scope
-    public static function getPublished($num = null, $order = 'ASC')
+    public static function getPublished($num = null, ?string $order = 'ASC')
     {
         return self::active()->orderBy('created_at', $order)->paginate($num);
     }
 
     // TODO Use local scope
-    public static function getDrafts($num = null, $order = 'ASC')
+    public static function getDrafts($num = null, ?string $order = 'ASC')
     {
         return self::inactive()->get()->orderBy('created_at', $order)->paginate($num);
     }
 
     // TODO Use local scope
-    public static function getFeatured($num = null, $order = 'ASC')
+    public static function getFeatured($num = null, ?string $order = 'ASC')
     {
         return self::where('active', 2)->orderBy('created_at', $order)->paginate($num);
     }
@@ -93,17 +95,17 @@ class Blogpost extends Model
         return $this->hasMany(BlogpostComment::class, 'blogpost_id', 'id');
     }
 
-    public function scopeSlug($query, $slug)
+    public function scopeSlug(Builder $query, string $slug): Builder
     {
         return $query->where('slug', $slug);
     }
 
-    public function getSlug()
+    public function getSlug(): ?string
     {
         return empty($this->slug) ? str_slug($this->title) : $this->slug;
     }
 
-    public function getExcerpt($char_num = 255)
+    public function getExcerpt($char_num = 255): string
     {
 
         return empty($this->summary) ? substr(strip_tags($this->text), 0, $char_num) : $this->summary;

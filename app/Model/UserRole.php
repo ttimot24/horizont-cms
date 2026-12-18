@@ -25,7 +25,7 @@ class UserRole extends Model
     /**
      * Accessor for rights
      */
-    public function getRightsAttribute()
+    public function getRightsAttribute(): array
     {
         return json_decode($this->attributes['rights'], true) ?? [];
     }
@@ -33,7 +33,7 @@ class UserRole extends Model
     /**
      * Mutator for rights
      */
-    public function setRightsAttribute($value): void
+    public function setRightsAttribute(?array $value): void
     {
         $this->attributes['rights'] = json_encode($value);
     }

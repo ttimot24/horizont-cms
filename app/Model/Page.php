@@ -5,6 +5,7 @@ namespace App\Model;
 use App\Model\Trait\HasAuthor;
 use App\Model\Trait\HasImage;
 use App\Model\Trait\PaginateSortAndFilter;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Page extends Model
@@ -62,37 +63,37 @@ class Page extends Model
         return null;
     }
 
-    public function scopeWithTemplate($query, $template)
+    public function scopeWithTemplate(Builder $query, string $template): Builder
     {
         return $query->where('url', $template);
     }
 
-    public function scopeMain($query)
+    public function scopeMain(Builder $query)
     {
         return $query->where('parent_id', null)->orderBy('queue')->orderBy('id');
     }
 
-    public function scopeActive($query)
+    public function scopeActive(Builder $query)
     {
         return $query->where('visibility', 1)->orderBy('queue')->orderBy('id');
     }
 
-    public function scopeLanguage($query, $lang)
+    public function scopeLanguage(Builder $query, string $lang)
     {
         return $query->where('language', $lang)->orderBy('queue')->orderBy('id');
     }
 
-    public function isActive()
+    public function isActive(): bool
     {
         return $this->visibility == 1;
     }
 
-    public function isParent()
+    public function isParent(): bool
     {
         return $this->parent_id == null;
     }
 
-    public function hasSubpages()
+    public function hasSubpages(): bool
     {
         return $this->subpages->count() > 0;
     }
@@ -107,7 +108,7 @@ class Page extends Model
         return $this->hasMany(self::class, 'parent_id', 'id');
     }
 
-    public function getSlug()
+    public function getSlug(): ?string
     {
         return empty($this->slug) ? str_slug($this->name) : $this->slug;
     }

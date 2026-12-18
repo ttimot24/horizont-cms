@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\Access\Authorizable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Hash;
 
 class User extends Model implements AuthenticatableContract, AuthorizableContract, CanResetPasswordContract
 {
@@ -54,7 +55,7 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
 
     protected $defaultImage = 'resources/images/icons/profile.png';
 
-    public static function findBySlug(string $slug)
+    public static function findBySlug(?string $slug)
     {
 
         $user = self::where('slug', $slug)->first();
@@ -124,7 +125,7 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
         return Cache::has('user-is-online-'.$this->id);
     }
 
-    public function getSlug(): string
+    public function getSlug(): ?string
     {
         return empty($this->slug) ? str_slug($this->username) : $this->slug;
     }
@@ -134,7 +135,7 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
      */
     public function setPasswordAttribute(string $value): void
     {
-        $this->attributes['password'] = \Hash::make($value);
+        $this->attributes['password'] = Hash::make($value);
     }
 
     public function scopeEmail(Builder $query, string $email): Builder

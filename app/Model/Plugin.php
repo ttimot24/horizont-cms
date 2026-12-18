@@ -21,7 +21,7 @@ class Plugin extends Model
 
     protected $imageDir;
 
-    public function __construct($root_dir = null)
+    public function __construct(?string $root_dir = null)
     {
         $this->image = 'icon.jpg';
 
@@ -90,7 +90,7 @@ class Plugin extends Model
         return $this->getInfo('name') == null ? $this->root_dir : $this->getInfo('name');
     }
 
-    public function getNamespaceFor($for): string
+    public function getNamespaceFor(?string $for): string
     {
         return "\Plugin\\".$this->root_dir.'\\App\\'.ucfirst($for).'\\';
     }
