@@ -18,6 +18,7 @@ class Visits extends Model
         try {
 
             $visit = new Visits;
+            $visit->date = date('Y-m-d');
             $visit->ip = $request->ip();
             $visit->host_name = gethostbyaddr($request->ip());
             $visit->client_browser = $request->header('user_agent');
@@ -25,9 +26,7 @@ class Visits extends Model
             $visit->save();
 
         } catch (\Exception $exception) {
-            if ($request->input('debug') == 'true') {
-                throw $exception;
-            }
+
         }
 
         return $visit;
