@@ -7,6 +7,8 @@ use App\Model\Trait\HasImage;
 use App\Model\Trait\PaginateSortAndFilter;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Page extends Model
 {
@@ -98,12 +100,12 @@ class Page extends Model
         return $this->subpages->count() > 0;
     }
 
-    public function parent()
+    public function parent(): BelongsTo
     {
         return $this->belongsTo(self::class, 'parent_id', 'id');
     }
 
-    public function subpages()
+    public function subpages(): HasMany
     {
         return $this->hasMany(self::class, 'parent_id', 'id');
     }

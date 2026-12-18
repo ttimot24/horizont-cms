@@ -9,6 +9,8 @@ use App\Model\Trait\IsActive;
 use App\Model\Trait\PaginateSortAndFilter;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
 
 class Blogpost extends Model
@@ -85,12 +87,12 @@ class Blogpost extends Model
         return self::where('active', 2)->orderBy('created_at', $order)->paginate($num);
     }
 
-    public function categories()
+    public function categories(): BelongsToMany
     {
         return $this->belongsToMany(BlogpostCategory::class, 'blogpost_categories_pivot');
     }
 
-    public function comments()
+    public function comments(): HasMany
     {
         return $this->hasMany(BlogpostComment::class, 'blogpost_id', 'id');
     }
