@@ -21,12 +21,10 @@ class CreateVisitsTable extends Migration
 
         Schema::create($this->table_name, function (Blueprint $table) {
             $table->increments('id');
-            $table->string('date', 25);
-            $table->string('time');
             $table->string('ip', 25);
             $table->string('host_name');
             $table->string('client_browser');
-
+            $table->timestamp('created_at')->useCurrent();
             $table->unique(['date', 'ip']);
         });
     }

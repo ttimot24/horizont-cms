@@ -13,8 +13,6 @@ class ScheduledTask extends Model
 
     protected $table = 'schedules';
 
-    public $timestamps = false;
-
     /**
      * The attributes that are mass assignable.
      *

@@ -10,7 +10,7 @@ class Visits extends Model
 {
     protected $table = 'visits';
 
-    public $timestamps = false;
+    const UPDATED_AT = null;
 
     public static function newVisitor(Request $request): ?Visits
     {
@@ -19,8 +19,6 @@ class Visits extends Model
         try {
 
             $visit = new Visits;
-            $visit->date = date('Y-m-d'); // TODO Use created_at instead
-            $visit->time = date('H:i:s');
             $visit->ip = $request->ip();
             $visit->host_name = gethostbyaddr($request->ip());
             $visit->client_browser = $request->header('user_agent');
@@ -37,6 +35,6 @@ class Visits extends Model
 
     public function getCreatedAtAttribute(): Carbon
     {
-        return new Carbon($this->date.' '.$this->time);
+        return new Carbon($this->created_at);
     }
 }

@@ -5,6 +5,7 @@ namespace App\Model;
 use App\Model\Trait\HasAuthor;
 use App\Model\Trait\IsActive;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class BlogpostComment extends Model
 {
@@ -20,7 +21,7 @@ class BlogpostComment extends Model
         'blogpost_id', 'author_id', 'comment', 'active',
     ];
 
-    public function blogpost()
+    public function blogpost(): BelongsTo
     {
         return $this->belongsTo(Blogpost::class, 'blogpost_id', 'id');
     }

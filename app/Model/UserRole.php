@@ -3,6 +3,7 @@
 namespace App\Model;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class UserRole extends Model
 {
@@ -17,7 +18,7 @@ class UserRole extends Model
         'name', 'rights',
     ];
 
-    public function users()
+    public function users(): HasMany
     {
         return $this->hasMany(User::class, 'role_id', 'id');
     }
@@ -25,7 +26,7 @@ class UserRole extends Model
     /**
      * Accessor for rights
      */
-    public function getRightsAttribute()
+    public function getRightsAttribute(): array
     {
         return json_decode($this->attributes['rights'], true) ?? [];
     }
@@ -33,7 +34,7 @@ class UserRole extends Model
     /**
      * Mutator for rights
      */
-    public function setRightsAttribute($value): void
+    public function setRightsAttribute(?array $value): void
     {
         $this->attributes['rights'] = json_encode($value);
     }

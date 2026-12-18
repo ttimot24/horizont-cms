@@ -6,6 +6,7 @@ use App\Model\Trait\HasAuthor;
 use App\Model\Trait\HasImage;
 use App\Model\Trait\PaginateSortAndFilter;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class BlogpostCategory extends Model
 {
@@ -32,7 +33,7 @@ class BlogpostCategory extends Model
          return $this->hasMany(\App\Model\Blogpost::class,'category_id','id');
     }*/
 
-    public function blogposts()
+    public function blogposts(): BelongsToMany
     {
         return $this->belongsToMany(Blogpost::class, 'blogpost_categories_pivot');
     }
