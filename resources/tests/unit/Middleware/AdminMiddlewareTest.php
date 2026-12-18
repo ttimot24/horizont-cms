@@ -12,6 +12,23 @@ class AdminMiddlewareTest extends TestCase
     use RefreshDatabase;
 
     /** @test */
+    public function usersWithoutAdminAccessReceiveJsonForbiddenResponseForApiRequests()
+    {
+        $user = ModelFactory::createUser(true);
+        $request = Request::create('/api/v1/users', 'GET');
+        $request->setUserResolver(function () use ($user) {
+            return $user;
+        });
+
+        $middleware = new \App\Http\Middleware\AdminMiddleware();
+        $response = $middleware->handle($request, function () {});
+
+        $this->assertEquals(403, $response->getStatusCode());
+        $this->assertEquals(['message' => 'Permission denied!'], $response->getData(true));
+    }
+
+
+    /** @test */
     public function testNonAdminsAreRedirected()
     {
         $permissions = [];

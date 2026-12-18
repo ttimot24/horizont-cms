@@ -20,6 +20,10 @@ class AdminMiddleware
             return $next($request);
         }
 
+        if ($request->is('api/*')) {
+            return response()->json(['message' => 'Permission denied!'], 403);
+        }
+
         Auth::logout();
 
         return redirect()->back();

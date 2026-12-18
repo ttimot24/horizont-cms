@@ -129,7 +129,7 @@ Route::apiResource('header-images', HeaderImageController::class)
     ->only(['index', 'show']);
 
 Route::apiResource('file-manager', FileManagerController::class)
-    ->middleware('auth:api');
+    ->middleware(['auth:api', 'auth.admin']);
 
 Route::apiResource('search', SearchController::class)
     ->only(['index', 'show']);
@@ -164,7 +164,7 @@ Route::get('/users', function (Request $request) {
 
     return $users;
 
-})->middleware('auth:api');
+})->middleware(['auth:api', 'auth.admin']);
 
 Route::get('/plugins', function (Request $request) {
 
@@ -176,12 +176,12 @@ Route::get('/plugins', function (Request $request) {
 
     return $plugins;
 
-})->middleware('auth:api');
+})->middleware(['auth:api', 'auth.admin']);
 
 // ###############################################
 
 Route::put('pages/reorder', [PageController::class, 'reorder'])
-    ->middleware('auth:api');
+    ->middleware(['auth:api', 'auth.admin']);
 
 Route::post('lock-up', function (Request $request) {
 
@@ -200,4 +200,4 @@ Route::post('lock-up', function (Request $request) {
  */
 Route::get('slug/generate/{title}', function ($title) {
     return response()->json(str_slug($title));
-})->middleware('auth:api');
+})->middleware(['auth:api', 'auth.admin']);
