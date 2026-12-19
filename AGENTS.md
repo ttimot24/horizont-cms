@@ -171,16 +171,25 @@ class Register implements PluginInterface
     "php": "^8.1",
     "vendor/some-third-party-package": "^1.0"
   },
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "https://github.com/ttimot24/horizont-cms.git"
+    }
+  ],
   "require-dev": {
-    "phpunit/phpunit": "^9.6",
-    "illuminate/support": "^11.0"
+    "phpunit/phpunit": "^11.5",
+    "larastan/larastan": "^3.0",
+    "ttimot24/horizont-cms": "dev-master",
+    "orchestra/testbench": "^10.14"
   },
   "replace": {
     "laravel/framework": "*"
   },
-  "autoload": {
+  "autoload-dev": {
     "psr-4": {
-      "Plugins\\ExamplePlugin\\": "src/"
+      "Plugins\\ExamplePlugin\\": "src/",
+      "App\\": "vendor/ttimot24/horizont-cms/src/App/"
     }
   }
 }
@@ -223,7 +232,7 @@ Required steps when developing a plugin:
    ```json
    {
      "require-dev": {
-       "phpunit/phpunit": "^10.0"
+       "phpunit/phpunit": "^11.0"
      }
    }
    ```
