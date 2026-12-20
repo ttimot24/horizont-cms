@@ -8,6 +8,7 @@ use App\Model\Trait\IsActive;
 use Composer\Semver\Comparator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\File;
 use Symfony\Component\Yaml\Yaml;
 
 class Plugin extends Model
@@ -119,18 +120,14 @@ class Plugin extends Model
 
     private function loadInfoFromFile(): void
     {
+        $base = $this->getPath().'/plugin_info';
 
-        $file_without_extension = $this->getPath().'/plugin_info';
-
-        if (file_exists($file_without_extension.'.yml') && class_exists('\Symfony\Component\Yaml\Yaml')) {
-            $this->setAllInfo((object) Yaml::parse(
-                file_get_contents($file_without_extension.'.yml'),
-                Yaml::PARSE_OBJECT
-            ));
-        } elseif (file_exists($file_without_extension.'.json')) {
-            $this->setAllInfo(json_decode(file_get_contents($file_without_extension.'.json')));
-        } elseif (file_exists($file_without_extension.'.xml')) {
-            $this->setAllInfo(simplexml_load_file($file_without_extension.'.xml'));
+        if (File::isFile("$base.yml") && class_exists(Yaml::class)) {
+            $this->setAllInfo(Yaml::parseFile(File::get("$base.yml"), Yaml::PARSE_OBJECT_FOR_MAP));
+        } elseif (File::isFile("$base.json")) {
+            $this->setAllInfo(json_decode(File::get("$base.json"), false, 512, JSON_THROW_ON_ERROR));
+        } elseif (File::isFile("$base.xml")) {
+            $this->setAllInfo(simplexml_load_string(File::get("$base.xml")));
         }
     }
 
