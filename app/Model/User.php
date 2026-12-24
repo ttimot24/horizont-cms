@@ -40,6 +40,7 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
         'name' => 'required',
         'email' => 'required|email|unique:users',
         'password' => 'required|confirmed|min:6',
+        'role_id' => 'bail|nullable|integer|exists:user_roles,id',
     ];
 
     protected $filterableFields = ['name', 'username', 'email'];

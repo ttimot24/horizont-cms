@@ -21,7 +21,7 @@ class CreateUserRolesTable extends Migration
 
         Schema::create($this->table_name, function (Blueprint $table) {
             $table->increments('id');
-            $table->string('name');
+            $table->string('name')->unique();
             $table->integer('permission')->nullable();
             $table->text('rights')->nullable();
             $table->timestamps();

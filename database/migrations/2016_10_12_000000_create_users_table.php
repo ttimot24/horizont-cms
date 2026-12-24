@@ -26,7 +26,7 @@ class CreateUsersTable extends Migration
             $table->string('password');
             $table->string('email')->unique();
             $table->string('phone')->nullable();
-            $table->integer('role_id')->default(2);
+            $table->unsignedBigInteger('role_id')->default(2);
             $table->integer('visits')->default(0);
             $table->string('image')->nullable();
             $table->rememberToken()->nullable();

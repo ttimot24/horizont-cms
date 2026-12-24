@@ -8,6 +8,7 @@ use App\Model\UserRole;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
 class UserController extends Controller
@@ -18,7 +19,7 @@ class UserController extends Controller
 
     public function before()
     {
-        \File::ensureDirectoryExists($this->imagePath.'/thumbs');
+        File::ensureDirectoryExists($this->imagePath.'/thumbs');
     }
 
     /**
