@@ -7,6 +7,7 @@ use App\Model\Trait\HasAuthor;
 use App\Model\Trait\HasImage;
 use App\Model\Trait\IsActive;
 use App\Model\Trait\PaginateSortAndFilter;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -70,19 +71,19 @@ class Blogpost extends Model
     }
 
     // TODO Use local scope
-    public static function getPublished($num = null, ?string $order = 'ASC')
+    public static function getPublished($num = null, ?string $order = 'ASC'): LengthAwarePaginator
     {
         return self::active()->orderBy('created_at', $order)->paginate($num);
     }
 
     // TODO Use local scope
-    public static function getDrafts($num = null, ?string $order = 'ASC')
+    public static function getDrafts($num = null, ?string $order = 'ASC'): LengthAwarePaginator
     {
         return self::inactive()->get()->orderBy('created_at', $order)->paginate($num);
     }
 
     // TODO Use local scope
-    public static function getFeatured($num = null, ?string $order = 'ASC')
+    public static function getFeatured($num = null, ?string $order = 'ASC'): LengthAwarePaginator
     {
         return self::where('active', 2)->orderBy('created_at', $order)->paginate($num);
     }

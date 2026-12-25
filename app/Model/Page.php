@@ -40,12 +40,12 @@ class Page extends Model
     protected $defaultImage = 'resources/images/icons/page.png';
 
     // TODO Use local scope
-    public static function home()
+    public static function home(): ?Page
     {
         return self::find(Settings::get('home_page'));
     }
 
-    public static function findBySlug($slug)
+    public static function findBySlug(?string $slug): ?Page
     {
 
         $page = self::where('slug', $slug)->first();
@@ -70,17 +70,17 @@ class Page extends Model
         return $query->where('url', $template);
     }
 
-    public function scopeMain(Builder $query)
+    public function scopeMain(Builder $query): Builder
     {
         return $query->where('parent_id', null)->orderBy('queue')->orderBy('id');
     }
 
-    public function scopeActive(Builder $query)
+    public function scopeActive(Builder $query): Builder
     {
         return $query->where('visibility', 1)->orderBy('queue')->orderBy('id');
     }
 
-    public function scopeLanguage(Builder $query, string $lang)
+    public function scopeLanguage(Builder $query, string $lang): Builder
     {
         return $query->where('language', $lang)->orderBy('queue')->orderBy('id');
     }

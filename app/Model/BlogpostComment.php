@@ -26,7 +26,7 @@ class BlogpostComment extends Model
         return $this->belongsTo(Blogpost::class, 'blogpost_id', 'id');
     }
 
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->author();
     }

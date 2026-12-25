@@ -39,7 +39,7 @@ class UserRole extends Model
         $this->attributes['rights'] = json_encode($value);
     }
 
-    public function addRight($right)
+    public function addRight($right): void
     {
         $all_rights = $this->getRightsAttribute();
         array_push($all_rights, $right);
