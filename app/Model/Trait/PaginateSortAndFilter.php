@@ -86,8 +86,7 @@ trait PaginateSortAndFilter
             }
         }
 
-        // Pagination
-        //TODO: replace with parents $perPage
+        // TODO: replace with parents $perPage
         $perPage = (int) ($paginateSortAndFilter['size'] ?? $this->defaultSize);
 
         return $query->paginate($perPage)->appends($paginateSortAndFilter);
