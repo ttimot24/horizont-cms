@@ -28,7 +28,14 @@ class BlogpostController extends Controller
 
         if ($request->wantsJson()) {
 
-            $blogposts = Blogpost::paginateSortAndFilter();
+            $blogposts = Blogpost::paginateSortAndFilter(
+                array_merge($request->all(), [
+                    'filter' => array_merge(
+                        $request->input('filter', []),
+                        $request->user()?->isAdmin() ? [] : ['active' => 1]
+                    ),
+                ])
+            );
 
             foreach ($request->input('with', []) as $relation) {
                 $blogposts->load(Blogpost::loadable($relation));

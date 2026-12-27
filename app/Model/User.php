@@ -55,7 +55,7 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
      * @var array
      */
     protected $hidden = [
-        'password', 'api_token', 'remember_token',
+        'password', 'api_token', 'phone', 'remember_token',
     ];
 
     protected $defaultImage = 'resources/images/icons/profile.png';
