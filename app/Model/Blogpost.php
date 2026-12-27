@@ -6,6 +6,7 @@ use App\Model\Trait\Draftable;
 use App\Model\Trait\HasAuthor;
 use App\Model\Trait\HasImage;
 use App\Model\Trait\IsActive;
+use App\Model\Trait\LoadableRelations;
 use App\Model\Trait\PaginateSortAndFilter;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
@@ -20,6 +21,7 @@ class Blogpost extends Model
     use HasAuthor;
     use HasImage;
     use IsActive;
+    use LoadableRelations;
     use PaginateSortAndFilter;
 
     /**
@@ -41,6 +43,8 @@ class Blogpost extends Model
     ];
 
     protected $filterableFields = ['title', 'summary', 'text'];
+
+    public static $loadableRelations = ['author', 'categories', 'comments'];
 
     protected $defaultImage = 'resources/images/icons/newspaper.png';
 

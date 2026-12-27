@@ -4,6 +4,7 @@ namespace App\Model;
 
 use App\Model\Trait\HasAuthor;
 use App\Model\Trait\HasImage;
+use App\Model\Trait\LoadableRelations;
 use App\Model\Trait\PaginateSortAndFilter;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -14,6 +15,7 @@ class Page extends Model
 {
     use HasAuthor;
     use HasImage;
+    use LoadableRelations;
     use PaginateSortAndFilter;
 
     /**
@@ -34,6 +36,8 @@ class Page extends Model
         'parent_id' => 'int',
         'visibility' => 'int',
     ];
+
+    public static $loadableRelations = ['author', 'page', 'parent', 'subpages'];
 
     protected $filterableFields = ['name', 'page'];
 

@@ -20,7 +20,7 @@ trait PaginateSortAndFilter
      */
     public function getFilterableFields(): array
     {
-        return $this->filterableFields ? $this->filterableFields : [];
+        return property_exists($this, 'filterableFields') && $this->filterableFields ? $this->filterableFields : [];
     }
 
     /**
@@ -57,6 +57,19 @@ trait PaginateSortAndFilter
         $paginateSortAndFilter = $paginateSortAndFilter ?? request()->all();
 
         // Filtering
+        $query = $query->filter($paginateSortAndFilter);
+
+        // Sorting
+        $query = $query->sort($paginateSortAndFilter);
+
+        // TODO: replace with parents $perPage
+        $perPage = (int) ($paginateSortAndFilter['size'] ?? $this->defaultSize);
+
+        return $query->paginate($perPage)->appends($paginateSortAndFilter);
+    }
+
+    public function scopeFilter(Builder $query, array $paginateSortAndFilter): Builder
+    {
         if (isset($paginateSortAndFilter['filter'])) {
             foreach ($paginateSortAndFilter['filter'] as $field => $value) {
 
@@ -77,7 +90,11 @@ trait PaginateSortAndFilter
             }
         }
 
-        // Sorting
+        return $query;
+    }
+
+    public function scopeSort(Builder $query, array $paginateSortAndFilter): Builder
+    {
         if (isset($paginateSortAndFilter['sort'])) {
             // Example: sort=name,asc
             [$column, $direction] = explode(',', $paginateSortAndFilter['sort']) + [null, 'desc'];
@@ -86,9 +103,6 @@ trait PaginateSortAndFilter
             }
         }
 
-        // TODO: replace with parents $perPage
-        $perPage = (int) ($paginateSortAndFilter['size'] ?? $this->defaultSize);
-
-        return $query->paginate($perPage)->appends($paginateSortAndFilter);
+        return $query;
     }
 }

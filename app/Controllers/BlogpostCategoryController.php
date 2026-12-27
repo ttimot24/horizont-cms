@@ -25,8 +25,8 @@ class BlogpostCategoryController extends Controller
         $all_categories = BlogpostCategory::paginateSortAndFilter();
 
         if ($request->wantsJson()) {
-            foreach ($request->get('with', []) as $relation) {
-                $all_categories->load($relation);
+            foreach ($request->input('with', []) as $relation) {
+                $all_categories->load(BlogpostCategory::loadable($relation));
             }
 
             return response()->json($all_categories);
@@ -77,8 +77,8 @@ class BlogpostCategoryController extends Controller
     {
 
         if ($request->wantsJson()) {
-            foreach ($request->get('with', []) as $relation) {
-                $blogpostcategory->load($relation);
+            foreach ($request->input('with', []) as $relation) {
+                $blogpostcategory->load(BlogpostCategory::loadable($relation));
             }
 
             return response()->json($blogpostcategory);

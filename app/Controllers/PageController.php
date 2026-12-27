@@ -32,8 +32,8 @@ class PageController extends Controller
         $pages = Page::orderBy('queue')->paginateSortAndFilter();
 
         if ($request->wantsJson()) {
-            foreach ($request->get('with', []) as $relation) {
-                $pages->load($relation);
+            foreach ($request->input('with', []) as $relation) {
+                $pages->load(Page::loadable($relation));
             }
 
             return response()->json($pages);
@@ -94,8 +94,8 @@ class PageController extends Controller
     public function show(Request $request, Page $page)
     {
         if ($request->wantsJson()) {
-            foreach ($request->get('with', []) as $relation) {
-                $page->load($relation);
+            foreach ($request->input('with', []) as $relation) {
+                $page->load(Page::loadable($relation));
             }
 
             return response()->json($page);

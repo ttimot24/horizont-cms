@@ -4,6 +4,7 @@ namespace App\Model;
 
 use App\Model\Trait\HasImage;
 use App\Model\Trait\IsActive;
+use App\Model\Trait\LoadableRelations;
 use App\Model\Trait\PaginateSortAndFilter;
 use Illuminate\Auth\Authenticatable;
 use Illuminate\Auth\Passwords\CanResetPassword;
@@ -25,6 +26,7 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
     use Authenticatable, Authorizable, CanResetPassword, Notifiable;
     use HasImage;
     use IsActive;
+    use LoadableRelations;
     use PaginateSortAndFilter;
 
     /**
@@ -44,6 +46,8 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
     ];
 
     protected $filterableFields = ['name', 'username', 'email'];
+
+    public static $loadableRelations = ['blogposts', 'role', 'comments'];
 
     /**
      * The attributes that should be hidden for arrays.

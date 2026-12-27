@@ -30,8 +30,8 @@ class BlogpostController extends Controller
 
             $blogposts = Blogpost::paginateSortAndFilter();
 
-            foreach ($request->get('with', []) as $relation) {
-                $blogposts->load($relation);
+            foreach ($request->input('with', []) as $relation) {
+                $blogposts->load(Blogpost::loadable($relation));
             }
 
             return response()->json($blogposts);
@@ -98,8 +98,8 @@ class BlogpostController extends Controller
     {
 
         if ($request->wantsJson()) {
-            foreach ($request->get('with', []) as $relation) {
-                $blogpost->load($relation);
+            foreach ($request->input('with', []) as $relation) {
+                $blogpost->load(Blogpost::loadable($relation));
             }
 
             return response()->json($blogpost);
