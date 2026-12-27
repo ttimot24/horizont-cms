@@ -6,7 +6,7 @@ use App\Services\ThemeEngine;
 
 return [
 
-    'version' => 'v1.4.6',
+    'version' => 'v1.4.7',
 
     'installed' => env('INSTALLED', false),
 
