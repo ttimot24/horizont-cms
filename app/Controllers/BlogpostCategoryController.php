@@ -12,7 +12,7 @@ class BlogpostCategoryController extends Controller
 {
     use UploadsImage;
 
-    protected $itemPerPage = 25;
+    protected $perPage = 25;
 
     /**
      * Display a listing of the resource.

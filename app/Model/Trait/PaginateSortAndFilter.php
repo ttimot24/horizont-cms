@@ -13,7 +13,10 @@ trait PaginateSortAndFilter
      *
      * @var int
      */
-    protected $defaultSize = 100;
+    public function initializePaginateSortAndFilter(): void
+    {
+        $this->setPerPage(100);
+    }
 
     /**
      * Get the filterable fields.
@@ -32,22 +35,6 @@ trait PaginateSortAndFilter
     }
 
     /**
-     * Get the default size for pagination.
-     */
-    public function getDefaultSize(): int
-    {
-        return $this->defaultSize;
-    }
-
-    /**
-     * Set the default size for pagination.
-     */
-    public function setDefaultSize(int $defaultSize): void
-    {
-        $this->defaultSize = $defaultSize;
-    }
-
-    /**
      * Scope a query to paginate, sort, and filter results.
      *
      * @param  Request|null  $request
@@ -62,10 +49,7 @@ trait PaginateSortAndFilter
         // Sorting
         $query = $query->sort($paginateSortAndFilter);
 
-        // TODO: replace with parents $perPage
-        $perPage = (int) ($paginateSortAndFilter['size'] ?? $this->defaultSize);
-
-        return $query->paginate($perPage)->appends($paginateSortAndFilter);
+        return $query->paginate($this->getPerPage())->appends($paginateSortAndFilter);
     }
 
     public function scopeFilter(Builder $query, array $paginateSortAndFilter): Builder
