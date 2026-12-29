@@ -39,7 +39,7 @@ trait PaginateSortAndFilter
      *
      * @param  Request|null  $request
      */
-    public function scopePaginateSortAndFilter(Builder $query, $paginateSortAndFilter = null): LengthAwarePaginator
+    public function scopePaginateSortAndFilter(Builder $query, ?array $paginateSortAndFilter = null, string $pagerName = 'page'): LengthAwarePaginator
     {
         $paginateSortAndFilter = $paginateSortAndFilter ?? request()->all();
 
@@ -49,7 +49,7 @@ trait PaginateSortAndFilter
         // Sorting
         $query = $query->sort($paginateSortAndFilter);
 
-        return $query->paginate($this->getPerPage())->appends($paginateSortAndFilter);
+        return $query->paginate($this->getPerPage(), ['*'], $pagerName ?? 'page')->appends($paginateSortAndFilter);
     }
 
     public function scopeFilter(Builder $query, array $paginateSortAndFilter): Builder
