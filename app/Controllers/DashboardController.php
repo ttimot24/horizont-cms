@@ -65,11 +65,7 @@ class DashboardController extends Controller
         return $this->{$method}();
     }
 
-    public function unauthorized()
-    {
-        return view('errors.unauthorized');
-    }
-
+    // TODO: REGISTER ROUTE
     public function notfound()
     {
         return view('errors.404');

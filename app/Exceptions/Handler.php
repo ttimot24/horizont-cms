@@ -58,7 +58,7 @@ class Handler extends ExceptionHandler
         }
 
         if (get_class($exception) == AuthorizationException::class) {
-            return redirect()->route('dashboard.show', ['dashboard' => 'unauthorized']);
+            return response()->view('errors.unauthorized', [], 403);
         }
 
         if (get_class($exception) != AuthenticationException::class && get_class($exception) != ValidationException::class) {
