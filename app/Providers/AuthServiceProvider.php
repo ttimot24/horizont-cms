@@ -69,13 +69,11 @@ class AuthServiceProvider extends ServiceProvider
 
                 $permissionKey = "{$segment}.{$mappedAction}";
 
-                $hasPermission = in_array($permissionKey, $user->role->rights);
-
-                if (! $hasPermission) {
+                if (! $user->hasPermission($permissionKey)) {
                     Log::warning('Access denied: '.$user->username.'['.$user->id.'|'.$user->role->name.'] does not have access['.$permissionKey.'] to: '.$request->url());
                 }
 
-                return $hasPermission;
+                return $user->hasPermission($permissionKey);
             });
         }
     }
