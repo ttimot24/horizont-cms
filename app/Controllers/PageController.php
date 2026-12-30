@@ -170,6 +170,7 @@ class PageController extends Controller
         return redirect(route('page.index'))->withMessage(['danger' => trans('message.something_went_wrong')]);
     }
 
+    //TODO: REGISTER ROUTE
     public function reorder(Request $request)
     {
 

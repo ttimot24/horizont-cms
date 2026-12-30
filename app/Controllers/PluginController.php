@@ -116,6 +116,7 @@ class PluginController extends Controller
         return redirect()->back()->withMessage(['success' => trans('Succesfully deleted the plugin!')]);
     }
 
+    //TODO: REGISTER ROUTE
     public function upload()
     {
 

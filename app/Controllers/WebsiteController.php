@@ -81,6 +81,7 @@ class WebsiteController extends Controller
         ]);
     }
 
+    //TODO: REGISTER ROUTE
     public function registration()
     {
 
@@ -97,6 +98,7 @@ class WebsiteController extends Controller
         return redirect()->back()->withMessage(['danger' => trans('message.something_went_wrong')]);
     }
 
+    //TODO: REGISTER ROUTE
     public function authenticate()
     {
 
@@ -117,6 +119,7 @@ class WebsiteController extends Controller
         return redirect()->back()->withMessage(['danger' => trans('auth.failed')]);
     }
 
+    //TODO: REGISTER ROUTE
     public function language()
     {
 
@@ -127,6 +130,7 @@ class WebsiteController extends Controller
         return redirect()->back();
     }
 
+    //TODO: REGISTER ROUTE
     public function search()
     {
 
@@ -156,6 +160,7 @@ class WebsiteController extends Controller
         return redirect()->back();
     }
 
+    //TODO: REGISTER ROUTE
     public function logout()
     {
 

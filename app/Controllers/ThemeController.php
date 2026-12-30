@@ -74,6 +74,7 @@ class ThemeController extends Controller
      *
      * @return Response
      */
+    //TODO: REGISTER ROUTE
     public function config($slug)
     {
 
@@ -163,6 +164,7 @@ class ThemeController extends Controller
         }
     }
 
+    //TODO: REGISTER ROUTE
     public function updateTranslations($theme)
     {
 

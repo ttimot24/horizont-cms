@@ -207,6 +207,7 @@ class FileManagerController extends Controller
         return redirect()->back()->withMessage(['danger' => trans('message.something_went_wrong')]);
     }
 
+    //TODO: REGISTER ROUTE
     public function download()
     {
 
@@ -232,6 +233,7 @@ class FileManagerController extends Controller
      * @param  Request  $request
      * @return Response
      */
+    //TODO: REGISTER ROUTE
     public function newFolder()
     {
 
@@ -275,6 +277,7 @@ class FileManagerController extends Controller
      *
      * @return Response
      */
+    //TODO: REGISTER ROUTE
     public function newFile()
     {
 
