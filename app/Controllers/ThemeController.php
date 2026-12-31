@@ -74,7 +74,7 @@ class ThemeController extends Controller
      *
      * @return Response
      */
-    //TODO: REGISTER ROUTE
+    // TODO: REGISTER ROUTE
     public function config($slug)
     {
 
@@ -101,7 +101,6 @@ class ThemeController extends Controller
             $theme_css = new Settings;
             $theme_css->setting = 'custom_css_'.snake_case($theme);
             $theme_css->value = '';
-            $theme_css->more = 1;
             $theme_css->save();
         }
 
@@ -164,7 +163,7 @@ class ThemeController extends Controller
         }
     }
 
-    //TODO: REGISTER ROUTE
+    // TODO: REGISTER ROUTE
     public function updateTranslations($theme)
     {
 

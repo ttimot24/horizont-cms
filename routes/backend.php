@@ -23,6 +23,10 @@ Route::group(['prefix' => '/install'], function () {
 
 Route::auth();
 
+Route::get('/', function () {
+    return redirect()->route(config('horizontcms.default_controller'));
+})->name('admin.home');
+
 Route::group(['middleware' => ['admin', 'plugin', 'can:global-authorization']], function () {
 
     app()->plugins->each(function ($plugin) {
@@ -67,15 +71,6 @@ Route::group(['middleware' => ['admin', 'plugin', 'can:global-authorization']], 
             $resolver = new RouteResolver;
 
             $resolver->changeNamespace("\Plugin\\".studly_case($plugin).'\\App\\Controllers\\');
-
-            return $resolver->resolve($controller, $action, $args);
-
-        })->where('args', '(.*)');
-
-    Route::any('/{controller?}/{action?}/{args?}/',
-        function ($controller = 'dashboard', $action = 'index', $args = null) {
-
-            $resolver = new RouteResolver;
 
             return $resolver->resolve($controller, $action, $args);
 
