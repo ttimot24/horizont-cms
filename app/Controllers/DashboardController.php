@@ -65,4 +65,10 @@ class DashboardController extends Controller
     {
         return $this->{$method}();
     }
+
+    // TODO: REGISTER ROUTE
+    public function notfound()
+    {
+        return view('errors.404');
+    }
 }
