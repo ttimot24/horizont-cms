@@ -1,54 +1,53 @@
 @extends('auth.outer', [
-    'title' => 'Welcome'
+    'title' => 'Welcome',
 ])
 
 @section('content-outer')
-<div class="container">
-    <form action="{{ route('login') }}" role='form' method='POST'>
-        @csrf
-        <div class="row">
-            <div class="container">
-                <div class='col-xs-12 col-md-4 p-5'>
-                    <div class="form-group">
-                        <label for='text' class="form-label"><b>{{ trans('login.email') }}</b></label>
-                        <input type='email' class="form-control  @error('email') is-invalid @enderror"
-                            id='email' name='email' placeholder="{{ trans('login.enter_email') }}" autofocus
-                            required>
-                        @error('email')
-                            <span class="invalid-feedback" role="alert">
-                                <strong>{{ $errors->first('email') }}</strong>
-                            </span>
-                        @enderror
-                    </div>
+    <div class="container">
+        <form action="{{ route('login') }}" role='form' method='POST'>
+            @csrf
+            <div class="row">
+                <div class="container">
+                    <div class='col-xs-12 col-md-4 p-5'>
+                        <div class="form-group">
+                            <label for='text' class="form-label"><b>{{ trans('login.email') }}</b></label>
+                            <input type='email' class="form-control  @error('email') is-invalid @enderror" id='email'
+                                name='email' placeholder="{{ trans('login.enter_email') }}" autofocus required>
+                            @error('email')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $errors->first('email') }}</strong>
+                                </span>
+                            @enderror
+                        </div>
 
-                    <div class="form-group">
-                        <label for='pwd' class="form-label"><b>{{ trans('login.password') }}</b></label>
-                        <input type='password' class="form-control  @error('password') is-invalid @enderror"
-                            id='pwd' name='password' placeholder="{{ trans('login.enter_password') }}" required>
-                        @error('password')
-                            <span class="invalid-feedback" role="alert">
-                                <strong>{{ $errors->first('password') }}</strong>
-                            </span>
-                        @enderror
-                    </div>
+                        <div class="form-group">
+                            <label for='pwd' class="form-label"><b>{{ trans('login.password') }}</b></label>
+                            <input type='password' class="form-control  @error('password') is-invalid @enderror"
+                                id='pwd' name='password' placeholder="{{ trans('login.enter_password') }}" required>
+                            @error('password')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $errors->first('password') }}</strong>
+                                </span>
+                            @enderror
+                        </div>
 
-                    <div class="container">
-                        <div class="row">
+                        <div class="container">
+                            <div class="row">
 
-                            <input type='submit' name='submit_login' class='btn btn-default col-6'
-                                value='{{ trans('login.login') }}'>
+                                <input type='submit' name='submit_login' class='btn btn-default col-6'
+                                    value='{{ trans('login.login') }}'>
 
-                            @if ($errors->has('email') || $errors->has('password'))
-                                <div class="col-6 text-center">
-                                    <b><a href="{{ route('password.reset', ['token' => 'empty']) }}"
-                                            style="font-size:10px;">{{ trans('login.forgot_password') }}</a></b>
-                                </div>
-                            @endif
+                                @if ($errors->has('email') || $errors->has('password'))
+                                    <div class="col-6 text-center">
+                                        <b><a href="{{ route('password.request') }}"
+                                                style="font-size:10px;">{{ trans('login.forgot_password') }}</a></b>
+                                    </div>
+                                @endif
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </form>
-</div>
+        </form>
+    </div>
 @endsection

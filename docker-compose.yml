@@ -68,14 +68,6 @@ services:
       DB_DATABASE: "hcms_database"
       DB_TABLE_PREFIX: "hcms_"
       LOG_CHANNEL: stderr
-      MAIL_MAILER: smtp
-      MAIL_HOST: mailpit
-      MAIL_PORT: 1025
-      MAIL_USERNAME: null
-      MAIL_PASSWORD: null
-      MAIL_ENCRYPTION: null
-      MAIL_FROM_ADDRESS: "hello@localhost"
-      MAIL_FROM_NAME: "horizont-cms"
 
   hcms_web:
     build:
@@ -95,6 +87,10 @@ services:
       DB_DATABASE: "hcms_database"
       DB_TABLE_PREFIX: "hcms_"
       LOG_CHANNEL:
+      MAIL_MAILER: smtp
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      MAIL_FROM_ADDRESS: "local@horizont-cms.com"
     ports:
       - "8000:80"
     volumes:
@@ -104,6 +100,7 @@ services:
       - ./resources:/var/www/html/resources
       - ./themes:/var/www/html/themes
       - ./plugins:/var/www/html/plugins
+      - ./vendor:/var/www/html/vendor
 
   mailpit:
     image: axllent/mailpit
