@@ -60,7 +60,7 @@ Route::group(['middleware' => ['admin', 'plugin', 'can:global-authorization']], 
             $actualName = pathinfo($file, PATHINFO_FILENAME);
             Route::resource('/'.strtolower(str_replace('Controller', '', $actualName)), "\App\Controllers\\".$actualName)
                 ->missing(function (Request $request) {
-                    return redirect('admin/dashboard/notfound');
+                    return response()->view('errors.404', [], 404);
                 });
         }
     }

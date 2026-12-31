@@ -9,6 +9,7 @@ use App\Services\DashboardWidget;
 use Codedge\Updater\UpdaterManager;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Gate;
 
 class DashboardController extends Controller
@@ -54,7 +55,7 @@ class DashboardController extends Controller
             'server_ip' => isset($_SERVER['SERVER_ADDR']) ? $_SERVER['SERVER_ADDR'] : 'unknown',
             'client_ip' => request()->ip(),
             'widgets' => $widgets,
-            'admin_logo' => ($admin_logo != '' && file_exists('storage/images/logos/'.$admin_logo)) ? 'storage/images/logos/'.$admin_logo : \Config::get('horizontcms.admin_logo'),
+            'admin_logo' => ($admin_logo != '' && file_exists('storage/images/logos/'.$admin_logo)) ? 'storage/images/logos/'.$admin_logo : Config::get('horizontcms.admin_logo'),
             'disk_space' => @((disk_free_space('/') ?: 1) / (disk_total_space('/') ?: 1)) * 100,
             'upgrade' => request()->settings['auto_upgrade_check'] == 1 && Gate::allows('access', 'upgrade') ? $updater->source() : null,
         ]);
@@ -63,11 +64,5 @@ class DashboardController extends Controller
     public function show($method)
     {
         return $this->{$method}();
-    }
-
-    // TODO: REGISTER ROUTE
-    public function notfound()
-    {
-        return view('errors.404');
     }
 }
