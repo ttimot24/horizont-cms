@@ -43,7 +43,7 @@ PHPStan (`larastan`, vendor/bin/phpstan) and PhpArchitect (`phparkitect.php`) ar
 - `app/Controllers/` — admin + website controllers. **Important:** `App\Controllers` namespace, NOT `App\Http\Controllers`.
 - `app/Model/` — Eloquent models (Blogpost, Page, Plugin, Settings, User, UserRole, HeaderImage, ScheduledTask, Visits...). Traits: `Draftable`, `HasAuthor`, `HasImage`, `IsActive`, `PaginateSortAndFilter`.
 - `app/Services/` — ThemeEngine (`hcms`), BladeThemeEngine, SpaThemeEngine, Theme, Website, ShortCode, SearchEngine.
-- `app/Helpers/` — global helpers (classmap autoload): `Security`, `Html`, `UrlManager`, `SocialLink`, `Functions/link.php`. Legacy helpers like `str_slug`, `studly_case` live here.
+- `app/Helpers/` — global helpers (classmap autoload): `Security`, `Html`, `UrlManager`, `SocialLink`, `Functions/link.php`. Legacy helpers like `str_slug` live here.
 - `app/Providers/` — module loader / plugin / theme ServiceProviders.
 - `app/Http/Middleware/` — web, admin, website, plugin middleware.
 - `app/Console/Commands/` — `hcms:*` artisan commands.

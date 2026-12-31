@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 
 class PluginServiceProvider extends ServiceProvider
 {
@@ -132,7 +133,7 @@ class PluginServiceProvider extends ServiceProvider
 
         if (Request::is(config('horizontcms.backend_prefix').'/plugin/run/*')) {
 
-            $plugin = $this->app->plugins->get(studly_case(Request::segment(4)));
+            $plugin = $this->app->plugins->get(Str::studly(Request::segment(4)));
 
             if ($plugin != null) {
                 $this->loadTranslationsFrom(base_path($plugin->getPath().'/resources/lang'), 'plugin');

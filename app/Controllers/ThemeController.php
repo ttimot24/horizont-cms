@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ThemeController extends Controller
 {
@@ -97,9 +98,9 @@ class ThemeController extends Controller
     public function edit($theme)
     {
 
-        if (! Settings::has('custom_css_'.snake_case($theme))) {
+        if (! Settings::has('custom_css_'.Str::snake($theme))) {
             $theme_css = new Settings;
-            $theme_css->setting = 'custom_css_'.snake_case($theme);
+            $theme_css->setting = 'custom_css_'.Str::snake($theme);
             $theme_css->value = '';
             $theme_css->save();
         }

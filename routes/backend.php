@@ -3,6 +3,7 @@
 use App\Http\RouteResolver;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 
 if (! defined('CONTROLLER_PATH')) {
     define('CONTROLLER_PATH', 'app'.DIRECTORY_SEPARATOR.'Controllers');
@@ -44,7 +45,7 @@ Route::group(['middleware' => ['admin', 'plugin', 'can:global-authorization']], 
 
                 Route::resource(
                     '/plugin/run/'.namespace_to_slug($plugin->root_dir).'/'.strtolower(str_replace('Controller', '', $actualName)),
-                    "\Plugin\\".studly_case($plugin->root_dir).'\\App\\Controllers\\'.$actualName
+                    "\Plugin\\".Str::studly($plugin->root_dir).'\\App\\Controllers\\'.$actualName
                 )->names(collect(['index', 'create', 'store', 'show', 'edit', 'update', 'destroy'])->mapWithKeys(function ($item) use ($plugin_name_prefix) {
                     return [$item => $plugin_name_prefix.'.'.$item];
                 })->toArray())
@@ -70,7 +71,7 @@ Route::group(['middleware' => ['admin', 'plugin', 'can:global-authorization']], 
 
             $resolver = new RouteResolver;
 
-            $resolver->changeNamespace("\Plugin\\".studly_case($plugin).'\\App\\Controllers\\');
+            $resolver->changeNamespace("\Plugin\\".Str::studly($plugin).'\\App\\Controllers\\');
 
             return $resolver->resolve($controller, $action, $args);
 

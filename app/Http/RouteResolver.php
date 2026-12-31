@@ -3,6 +3,7 @@
 namespace App\Http;
 
 use App\Exceptions\FileNotFoundException;
+use Illuminate\Support\Str;
 
 /**
  * @deprecated deprecated since version 1.0.0
@@ -36,7 +37,7 @@ class RouteResolver
     public function resolveControllerClass(string $controller): string
     {
 
-        $controller_name = studly_case($controller).'Controller';
+        $controller_name = Str::studly($controller).'Controller';
 
         $controllerClass = $this->namespace.$controller_name;
 
@@ -55,7 +56,7 @@ class RouteResolver
 
         $controllerClass = \App::make($this->resolveControllerClass($controller));
 
-        $action = studly_case($action);
+        $action = Str::studly($action);
 
         if (method_exists($controllerClass, 'before')) {
             $controllerClass->callAction('before', [$args]);
