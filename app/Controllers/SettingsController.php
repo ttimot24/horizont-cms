@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Storage;
 
 class SettingsController extends Controller
 {
-    public function before()
+    public function __construct()
     {
         Storage::disk('local')->makeDirectory('images/logos');
         Storage::disk('local')->makeDirectory('images/favicons');
@@ -119,7 +119,7 @@ class SettingsController extends Controller
      * @param  int  $id
      * @return Response
      */
-    //TODO: REGISTER ROUTE
+    // TODO: REGISTER ROUTE
     public function website()
     {
         return view('settings.website', [
@@ -133,7 +133,7 @@ class SettingsController extends Controller
      * @param  int  $id
      * @return Response
      */
-    //TODO: REGISTER ROUTE
+    // TODO: REGISTER ROUTE
     public function adminarea()
     {
         return view('settings.adminarea', [
@@ -141,7 +141,7 @@ class SettingsController extends Controller
         ]);
     }
 
-    //TODO: REGISTER ROUTE
+    // TODO: REGISTER ROUTE
     public function server()
     {
         return view('settings.server', [
@@ -149,7 +149,7 @@ class SettingsController extends Controller
         ]);
     }
 
-    //TODO: REGISTER ROUTE
+    // TODO: REGISTER ROUTE
     public function database()
     {
 
@@ -175,7 +175,7 @@ class SettingsController extends Controller
         ]);
     }
 
-    //TODO: REGISTER ROUTE
+    // TODO: REGISTER ROUTE
     public function socialmedia()
     {
         return view('settings.socialmedia', [

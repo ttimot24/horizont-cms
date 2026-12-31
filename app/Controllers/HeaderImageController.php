@@ -7,6 +7,7 @@ use App\Model\HeaderImage;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\File;
 
 class HeaderImageController extends Controller
 {
@@ -14,9 +15,9 @@ class HeaderImageController extends Controller
 
     protected $imagePath = 'images/header_images';
 
-    public function before()
+    public function __construct()
     {
-        \File::ensureDirectoryExists($this->imagePath.'/thumbs');
+        File::ensureDirectoryExists($this->imagePath.'/thumbs');
     }
 
     /**

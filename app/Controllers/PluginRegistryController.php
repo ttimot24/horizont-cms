@@ -8,6 +8,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class PluginRegistryController extends Controller
 {
@@ -50,5 +51,29 @@ class PluginRegistryController extends Controller
         }
 
         return redirect()->back()->withMessage(['danger' => trans('Could not download the plugin: '.$plugin_name.'')]);
+    }
+
+    public function update($pluginregistry)
+    {
+
+        if (request()->hasFile('up_file')) {
+
+            $file_name = request()->up_file[0]->store('framework/temp');
+
+            $zip = new \ZipArchive;
+            if ($zip->open('storage/'.$file_name) === true) {
+                $zip->extractTo('plugins/');
+                $zip->close();
+
+                Storage::delete('storage/'.$file_name);
+
+                return redirect()->back()->withMessage(['success' => trans('Succesfully uploaded the plugin!')]);
+            } else {
+                return redirect()->back()->withMessage(['danger' => trans('message.something_went_wrong')]);
+            }
+
+        }
+
+        return redirect()->back()->withMessage(['danger' => trans('No file uploaded!')]);
     }
 }

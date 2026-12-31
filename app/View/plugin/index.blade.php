@@ -6,7 +6,10 @@
         <div class="card mb-3">
 
             @include('breadcrumb', [
-                'links' => [['name' => trans('dashboard.content')], ['name' => trans('Plugins'), 'url' => route('plugin.index')]],
+                'links' => [
+                    ['name' => trans('dashboard.content')],
+                    ['name' => trans('Plugins'), 'url' => route('plugin.index')],
+                ],
                 'page_title' => trans('Plugin manager'),
                 'stats' => [['label' => trans('user.all'), 'value' => $all_plugin->count()]],
                 'buttons_right' => [
@@ -75,7 +78,8 @@
                                         @if ($current_plugin->isUpdatable())
                                             @can('update', 'plugin')
                                                 <div class="col-6 mb-3">
-                                                    <form action="{{ route('plugin.update', ['plugin' => 1]) }}" method="POST">
+                                                    <form action="{{ route('plugin.update', ['plugin' => 1]) }}"
+                                                        method="POST">
                                                         @csrf
                                                         @method('PUT')
                                                         <input type="hidden" name="plugin_name"
@@ -86,7 +90,7 @@
                                                 </div>
                                             @endcan
                                         @endif
-                                    @if (!$current_plugin->isInstalled() && $current_plugin->isCompatibleWithCore())
+                                        @if (!$current_plugin->isInstalled() && $current_plugin->isCompatibleWithCore())
                                             @can('create', 'plugin')
                                                 <div class="col-6">
                                                     <form action="{{ route('plugin.store') }}" method="POST">
@@ -102,87 +106,91 @@
                                             @can('update', 'plugin')
                                                 <div class="col-6">
 
-                                                    <form action="{{ route('plugin.update', ['plugin' => 1]) }}" method="POST">
+                                                    <form action="{{ route('plugin.update', ['plugin' => 1]) }}"
+                                                        method="POST">
                                                         @csrf
                                                         @method('PUT')
                                                         <input type="hidden" name="plugin_name"
                                                             value="{{ $current_plugin->root_dir }}">
                                                         @if (!$current_plugin->isActive())
-                                                        <button type="submit" id='update'  name="active" value="1"
-                                                            class='btn btn-success btn-block w-100'>Activate</button>
+                                                            <button type="submit" id='update' name="active" value="1"
+                                                                class='btn btn-success btn-block w-100'>Activate</button>
                                                         @else
-                                                        <button type="submit" id='update' name="active" value="0"
-                                                            class='btn btn-info btn-block w-100'>Deactivate</button>
+                                                            <button type="submit" id='update' name="active" value="0"
+                                                                class='btn btn-info btn-block w-100'>Deactivate</button>
                                                         @endif
                                                     </form>
-                                                    
+
                                                 </div>
                                             @endcan
-                                    @endif
+                                        @endif
 
 
-                                    @can('delete', 'plugin')
-                                        <div class="col-6">
-                                            <button class='btn btn-danger btn-block w-100' data-bs-toggle='modal'
-                                                data-bs-target='#delete_{{ $current_plugin->root_dir }}'>{{ trans('actions.delete') }}</button>
-                                        </div>
-                                    @endcan
+                                        @can('delete', 'plugin')
+                                            <div class="col-6">
+                                                <button class='btn btn-danger btn-block w-100' data-bs-toggle='modal'
+                                                    data-bs-target='#delete_{{ $current_plugin->root_dir }}'>{{ trans('actions.delete') }}</button>
+                                            </div>
+                                        @endcan
+                                    </div>
                                 </div>
+
                             </div>
 
                         </div>
 
                     </div>
 
+                    @can('delete', 'plugin')
+                        @include('confirm_delete', [
+                            'route' => route('plugin.destroy', ['plugin' => $current_plugin->root_dir]),
+                            'id' => 'delete_' . $current_plugin->root_dir,
+                            'header' => trans('actions.are_you_sure'),
+                            'name' => $current_plugin->getName(),
+                            'content_type' => 'plugin',
+                            'delete_text' => trans('actions.delete'),
+                            'cancel' => trans('actions.cancel'),
+                        ])
+                    @endcan
+                @endforeach
+
+
+                <div class='modal upload_plugin' id='create_file' tabindex='-1' role='dialog'
+                    aria-labelledby='myModalLabel' aria-hidden='true'>
+                    <div class='modal-dialog'>
+                        <div class='modal-content'>
+                            <form action="{{ route('pluginregistry.update', ['pluginregistry' => 'local']) }}"
+                                method='POST' enctype='multipart/form-data'>
+                                <div class='modal-header modal-header-primary bg-primary'>
+                                    <h4 class='modal-title text-white'>New file</h4>
+                                    <button type='button' class='btn-close' data-bs-dismiss='modal'
+                                        aria-label='Close'></button>
+                                </div>
+                                <div class='modal-body'>
+
+                                    @csrf
+                                    @method('PUT')
+                                    <div class='form-group'>
+                                        <label for='file' class="form-label">Upload file</label>
+                                        <input name='up_file[]' id='input-2' type='file' class='file' accept='.zip'
+                                            multiple='true' data-show-upload='false' data-show-caption='true'>
+                                    </div>
+
+
+                                </div>
+                                <div class='modal-footer'>
+                                    <button type='submit' class='btn btn-primary'>Upload</button>
+                                    <button class='btn btn-default'
+                                        data-bs-dismiss='modal'>{{ trans('actions.cancel') }}</button>
+                                </div>
+                            </form>
+                        </div><!-- /.modal-content -->
+                    </div><!-- /.modal-dialog -->
+                </div><!-- /.modal -->
+
+
+
             </div>
 
-            @can('delete', 'plugin')
-                @include('confirm_delete', [
-                    'route' => route('plugin.destroy', ['plugin' => $current_plugin->root_dir]),
-                    'id' => 'delete_' . $current_plugin->root_dir,
-                    'header' => trans('actions.are_you_sure'),
-                    'name' => $current_plugin->getName(),
-                    'content_type' => 'plugin',
-                    'delete_text' => trans('actions.delete'),
-                    'cancel' => trans('actions.cancel'),
-                ])
-            @endcan
-            @endforeach
-
-
-            <div class='modal upload_plugin' id='create_file' tabindex='-1' role='dialog' aria-labelledby='myModalLabel'
-                aria-hidden='true'>
-                <div class='modal-dialog'>
-                    <div class='modal-content'>
-                        <div class='modal-header modal-header-primary bg-primary'>
-                            <h4 class='modal-title text-white'>New file</h4>
-                            <button type='button' class='btn-close' data-bs-dismiss='modal' aria-label='Close'></button>
-                        </div>
-                        <div class='modal-body'>
-
-                            <form action="{{ config('horizontcms.backend_prefix') }}/plugin/upload" method='POST'
-                                enctype='multipart/form-data'>
-                                @csrf
-                                <div class='form-group'>
-                                    <label for='file' class="form-label">Upload file</label>
-                                    <input name='up_file[]' id='input-2' type='file' class='file' accept='.zip'
-                                        multiple='true' data-show-upload='false' data-show-caption='true'>
-                                </div>
-
-
-                        </div>
-                        <div class='modal-footer'>
-                            <button type='submit' class='btn btn-primary'>Upload</button></form>
-                            <button type='button' class='btn btn-default'
-                                data-bs-dismiss='modal'>{{ trans('actions.cancel') }}</button>
-                        </div>
-                    </div><!-- /.modal-content -->
-                </div><!-- /.modal-dialog -->
-            </div><!-- /.modal -->
-
-
-
         </div>
-
-    </div>
-@endsection
+    @endsection

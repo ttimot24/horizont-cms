@@ -17,7 +17,7 @@ class PageController extends Controller
 
     protected $imagePath = 'images/pages';
 
-    public function before()
+    public function __construct()
     {
         File::ensureDirectoryExists($this->imagePath.'/thumbs');
     }
@@ -170,7 +170,7 @@ class PageController extends Controller
         return redirect(route('page.index'))->withMessage(['danger' => trans('message.something_went_wrong')]);
     }
 
-    //TODO: REGISTER ROUTE
+    // TODO: REGISTER ROUTE
     public function reorder(Request $request)
     {
 

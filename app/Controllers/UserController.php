@@ -17,7 +17,7 @@ class UserController extends Controller
 
     protected $imagePath = 'images/users';
 
-    public function before()
+    public function __construct()
     {
         File::ensureDirectoryExists($this->imagePath.'/thumbs');
     }
